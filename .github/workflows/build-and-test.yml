@@ -40,6 +40,6 @@ jobs:
         run: go test -coverprofile=test-coverage.out -coverpkg=./... -json ./... > test-results.json
       - name: SonarCloud Scan
         if: success() || steps.test.outcome == 'failure' || steps.lint.outcome == 'failure'
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
